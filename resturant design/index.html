@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>✦ NOIR · restaurant</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark">
+
+    <!-- custom cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- theme toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="app-container">
+
+        <!-- header -->
+        <header class="menu-header">
+            <div class="header-brand">
+                <h1>NOIR</h1>
+                <span class="brand-tag">✦ kitchen & bar</span>
+            </div>
+            <nav class="header-nav">
+                <a href="#" class="nav-link active" data-page="menu">menu</a>
+                <a href="#" class="nav-link" data-page="wine">wine</a>
+                <a href="#" class="nav-link" data-page="reserve">reserve</a>
+                <a href="#" class="nav-link" data-page="story">story</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-magnetic" data-magnetic>reserve <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </header>
+
+        <!-- page content container -->
+        <div id="pageContent">
+            <!-- menu page (default) -->
+            <div class="page active" id="page-menu">
+                <section class="menu-hero">
+                    <div class="hero-text">
+                        <h2 class="hero-title">crafted <br /><span class="hero-accent">for the senses</span></h2>
+                        <p class="hero-sub">seasonal · local · fire</p>
+                    </div>
+                    <div class="hero-strip">
+                        <span class="strip-item active" data-filter="all">all</span>
+                        <span class="strip-item" data-filter="appetizers">appetizers</span>
+                        <span class="strip-item" data-filter="mains">mains</span>
+                        <span class="strip-item" data-filter="desserts">desserts</span>
+                        <span class="strip-item" data-filter="cocktails">cocktails</span>
+                    </div>
+                </section>
+
+                <main class="menu-grid" id="menuGrid">
+                    <!-- items will be rendered by JS -->
+                </main>
+            </div>
+
+            <!-- wine page -->
+            <div class="page" id="page-wine">
+                <div class="page-hero">
+                    <h2 class="page-title">our <span class="hero-accent">cellar</span></h2>
+                    <p class="page-sub">curated selections from old world & new</p>
+                </div>
+                <div class="wine-grid" id="wineGrid">
+                    <!-- wine items rendered by JS -->
+                </div>
+            </div>
+
+            <!-- reserve page -->
+            <div class="page" id="page-reserve">
+                <div class="page-hero">
+                    <h2 class="page-title">reserve a <span class="hero-accent">table</span></h2>
+                    <p class="page-sub">intimate dining · private events · chef's table</p>
+                </div>
+                <div class="reserve-container">
+                    <form class="reserve-form" id="reserveForm">
+                        <div class="form-group">
+                            <label for="reserveName">name</label>
+                            <input type="text" id="reserveName" placeholder="your name" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="reserveEmail">email</label>
+                            <input type="email" id="reserveEmail" placeholder="you@example.com" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="reserveDate">date</label>
+                            <input type="date" id="reserveDate" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="reserveGuests">guests</label>
+                            <input type="number" id="reserveGuests" min="1" max="12" placeholder="2" required />
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="reserveNotes">special requests</label>
+                            <textarea id="reserveNotes" rows="3" placeholder="dietary preferences, occasion..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary btn-magnetic" data-magnetic>
+                            <i class="fas fa-check"></i> confirm reservation
+                        </button>
+                    </form>
+                    <div class="reserve-info">
+                        <div class="info-card">
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 000-0000</span>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-envelope"></i>
+                            <span>reserve@noir.com</span>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-clock"></i>
+                            <span>tue–sat · 6pm – 12am</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- story page -->
+            <div class="page" id="page-story">
+                <div class="page-hero">
+                    <h2 class="page-title">our <span class="hero-accent">story</span></h2>
+                    <p class="page-sub">where fire meets craft</p>
+                </div>
+                <div class="story-content">
+                    <div class="story-text">
+                        <p class="story-paragraph">
+                            <span class="story-dropcap">N</span>OIR was born from a simple belief: that the best meals are 
+                            <span class="story-highlight">shared</span>, that fire transforms, and that every plate tells a story.
+                        </p>
+                        <p class="story-paragraph">
+                            Founded in <span class="story-highlight">2026</span>, our kitchen pays homage to the ancient art of 
+                            cooking over flame — while pushing the boundaries of modern technique.
+                        </p>
+                        <p class="story-paragraph">
+                            We source from <span class="story-highlight">local farms</span>, forage from nearby forests, and 
+                            craft each dish with intention. Our bar is a canvas for the curious, our wine list a journey 
+                            through terroir.
+                        </p>
+                        <div class="story-values">
+                            <div class="value-item">
+                                <i class="fas fa-fire"></i>
+                                <span>live fire</span>
+                            </div>
+                            <div class="value-item">
+                                <i class="fas fa-leaf"></i>
+                                <span>seasonal</span>
+                            </div>
+                            <div class="value-item">
+                                <i class="fas fa-handshake"></i>
+                                <span>community</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-image">
+                        <div class="story-image-placeholder">
+                            <i class="fas fa-utensils"></i>
+                            <span>est. 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- footer -->
+        <footer class="menu-footer">
+            <p>NOIR · <span class="footer-accent">est. 2026</span> · crafted with fire</p>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
